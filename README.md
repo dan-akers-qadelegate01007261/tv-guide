@@ -1,47 +1,52 @@
-# TVmaze CLI Lookup
+# TVmaze Local Guide
 
-`tvmaze_lookup.py` searches the public, keyless TVmaze API and prints details
-for television programs, series, and specials in the console. Search results,
-fallback suggestions, and recommendations are restricted to shows whose
-network or web channel has UK country metadata.
-
-## Features
-
-- Search titles and choose among matching UK-listed shows.
-- Get broader UK suggestions when no UK-available result matches.
-- View show details, ratings, runtime, broadcast schedule, on-demand listing,
-  top-billed cast, episode counts, previous/next episodes, and synopsis.
-- Choose recommendations based on shared genres, the same UK channel, similar
-  runtime, both channel and runtime, or a custom genre/runtime such as Comedy
-  around 30 minutes.
-
-Runtime recommendations match within five minutes by default. TVmaze's
-`webChannel` field is displayed as an on-demand listing; it does not guarantee
-current streaming rights or availability. UK filtering depends on the country
-metadata TVmaze provides. A show with no UK country listing is excluded; that
-does not prove it is unavailable in the UK, since TVmaze does not provide
-complete regional streaming-rights data.
+`tvmaze_lookup.py` starts a local, interactive TVmaze web app at
+`http://127.0.0.1:8765` and opens it in your default browser. It uses TVmaze's
+public API without an API key; Python serves the UI and proxies/caches API
+requests so the browser does not call TVmaze directly.
 
 ## Run
-
-From this directory, install the dependency and start the CLI:
 
 ```powershell
 python -m pip install -r requirements.txt
 python .\tvmaze_lookup.py
 ```
 
-Enter a title when prompted. If several UK-available shows match, choose a
-result number or press Enter to inspect the first one. After the details load,
-choose `C` for the same UK channel, `R` for similar runtime, `B` for both, or
-`T` to enter a genre and runtime. Press Enter for genre-based recommendations
-or `N` to skip them. At the next title prompt, enter `q` to quit.
+The app starts without CLI prompts. The PyCharm console prints the local URL.
+Press `Ctrl+C` in that console to stop the server.
 
-TVmaze focuses on television programs and specials; theatrical films may not
-have results.
+## Features
+
+- Search shows with live suggestions; look up IMDb/TheTVDB IDs and TVmaze or
+  IMDb URLs; get fuzzy title suggestions and matching people/credits.
+- Compare alternate show versions, then filter and sort results by status,
+  genre, type, and rating.
+- Open a show dashboard with cast, alternate titles, episode guide, season
+  rating chart, episode countdown, Markdown copy, and CSV export.
+- Keep recent searches and a pinned watchlist in browser local storage.
+- Explore cast credits and today's broadcast or streaming schedule.
+- Pick a random show with optional genre and minimum-rating filters.
+
+TVmaze's `webChannel` field describes its own streaming-channel listing; it
+does not guarantee current regional streaming rights or catalog availability.
+Regional availability depends on the country metadata TVmaze provides.
+
+The app links show, person, episode, and schedule entries to their TVmaze
+records, and labels locally calculated values such as title similarity,
+season-rating averages, and episode countdowns. TVmaze is the app's data
+source, not an independent fact-check: attribution does not verify that its
+records are complete, current, or accurate. Missing fields are omitted or
+identified as not listed by TVmaze.
+
+The interface uses a System 7 and NCSA Mosaic-inspired browser frame, a
+textured early-web portal with an original rainbow television emblem, classic
+menu-bar navigation, and retro episode and schedule tables. Search, schedule,
+random discovery, filters, source links, cast details, and exports remain
+available from the Mosaic toolbar, menus, and portal links. This is a new
+front-end treatment; the Python API proxy, cache, search, and TVmaze endpoints
+are unchanged.
 
 ## Configuration
 
-Edit `tvmaze_config.py` to change API endpoints, request timeouts and retry
-limits, result limits, UK country metadata, fallback-search stop words, and
-the runtime matching tolerance.
+Edit `tvmaze_config.py` to change the server address, API timeout/retry behavior,
+10-minute response-cache lifetime, result limits, and schedule countries.
